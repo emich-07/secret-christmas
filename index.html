@@ -75,7 +75,6 @@
       z-index: 1; 
     }
 
-    /* --- КОНТЕЙНЕР ДЛЯ БАНТА --- */
     .ribbon-container {
       position: absolute;
       top: 0; left: 0;
@@ -92,7 +91,6 @@
       filter: drop-shadow(0 8px 10px rgba(0,0,0,0.6));
     }
 
-    /* Анимация развязывания банта */
     .ribbon-vertical { transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s ease; }
     .ribbon-horizontal { transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s ease; }
     .bow-loops { transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s ease; }
@@ -101,7 +99,6 @@
     .door.opened .ribbon-horizontal { transform: translateX(100px); opacity: 0; }
     .door.opened .bow-loops { transform: scale(0.5) translateY(50px); opacity: 0; }
 
-    /* Замочек для закрытых окошек */
     .lock-overlay {
       position: absolute;
       top: 50%; left: 50%;
@@ -120,12 +117,22 @@
       cursor: pointer;
       z-index: 20;
     }
+
+    /* Стиль для кнопки сброса */
+    #resetBtn {
+      margin-top: 40px; padding: 10px 20px; font-size: 14px;
+      background: rgba(0,0,0,0.5); color: #fff; border: 1px solid #666;
+      border-radius: 5px; cursor: pointer;
+    }
+    #resetBtn:hover { background: #d4af37; color: #000; border-color: #d4af37; }
   </style>
 </head>
 <body>
 
   <h1>Merry Christmas, honey</h1>
   <div class="calendar" id="calendar"></div>
+  
+  <button id="resetBtn">Сбросить прогресс (для теста)</button>
 
   <script>
     const isAdult = confirm("WARNING: This content contains 18+ material. Are you 18 or older?");
@@ -163,7 +170,6 @@
         </svg>
       `;
 
-      // ВАШ СПИСОК ПОДАРКОВ НА 24 ОКОШКА
       const surprises = [
         "1. Photo: your name written on my chest",
         "2. Exclusive private session + 15 minutes of free control over my toy",
@@ -202,11 +208,12 @@
         const door = document.createElement('div');
         door.className = 'door';
         
-        // Логика дат: 6 декабря = 1-е окошко.
-        // Значит, 1-е окошко откроется, когда currentDay === (5 + 1).
+        // ЛОГИКА: окошко открывается, если сегодня 6 декабря или позже, 
+        // И если номер окошка меньше или равен текущему дню.
+        // (Например, 6 декабря открыты 1, 2, 3, 4, 5, 6. Завтра 7-го добавится 7-е).
         let isLocked = true;
-        if (currentMonth === 12) {
-          if (currentDay === (5 + i)) {
+        if (currentMonth === 12 && currentDay >= 6) {
+          if (i <= currentDay) {
             isLocked = false;
           }
         }
@@ -306,6 +313,11 @@
         calendar.appendChild(door);
       }
     }
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      localStorage.clear();
+      location.reload();
+    });
   </script>
 </body>
 </html>
