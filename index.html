@@ -117,22 +117,12 @@
       cursor: pointer;
       z-index: 20;
     }
-
-    /* Стиль для кнопки сброса */
-    #resetBtn {
-      margin-top: 40px; padding: 10px 20px; font-size: 14px;
-      background: rgba(0,0,0,0.5); color: #fff; border: 1px solid #666;
-      border-radius: 5px; cursor: pointer;
-    }
-    #resetBtn:hover { background: #d4af37; color: #000; border-color: #d4af37; }
   </style>
 </head>
 <body>
 
   <h1>Merry Christmas, honey</h1>
   <div class="calendar" id="calendar"></div>
-  
-  <button id="resetBtn">Сбросить прогресс (для теста)</button>
 
   <script>
     const isAdult = confirm("WARNING: This content contains 18+ material. Are you 18 or older?");
@@ -171,30 +161,30 @@
       `;
 
       const surprises = [
-        "1. Photo: your name written on my chest",
-        "2. Exclusive private session + 15 minutes of free control over my toy",
-        "3. A mention in my Telegram channel",
-        "4. Photo in lingerie",
-        "5. A discount for my club",
-        "6. A request of your (the member’s) choice—within reason",
-        "7. A hot photo",
-        "8. A 1-minute video",
-        "9. 10 days of free access to my Telegram channel",
-        "10. A recording of a private session at no extra cost",
-        "11. 5 minutes of free control over my toy",
-        "12. A discount for my Snapchat",
-        "13. Choice of show: oil show or \"wet\" show",
-        "14. Stylist role (choosing my outfit for the next day’s show)",
-        "15. A 20-minute Telegram call",
-        "16. A discount for my \"Lord\" or \"Prince\" fan club tiers",
-        "17. A lovely compliment",
-        "18. Merry Christmas",
-        "19. Special bonus",
-        "20. Secret surprise 😉",
-        "21. Mystery gift",
-        "22. Sweet compliment",
-        "23. VIP treatment",
-        "24. Happy New Year! 🎄"
+        "Photo: your name written on my chest",
+        "Exclusive private session + 15 minutes of free control over my toy",
+        "A mention in my Telegram channel",
+        "Photo in lingerie",
+        "A discount for my club",
+        "A request of your (the member’s) choice—within reason",
+        "A hot photo",
+        "A 1-minute video",
+        "10 days of free access to my Telegram channel",
+        "A recording of a private session at no extra cost",
+        "5 minutes of free control over my toy",
+        "A discount for my Snapchat",
+        "Choice of show: oil show or \"wet\" show",
+        "Stylist role (choosing my outfit for the next day’s show)",
+        "A 20-minute Telegram call",
+        "A discount for my \"Lord\" or \"Prince\" fan club tiers",
+        "A lovely compliment",
+        "Merry Christmas",
+        "Special bonus",
+        "Secret surprise 😉",
+        "Mystery gift",
+        "Sweet compliment",
+        "VIP treatment",
+        "Happy New Year! 🎄"
       ];
 
       const doorWidth = 140;
@@ -208,12 +198,12 @@
         const door = document.createElement('div');
         door.className = 'door';
         
-        // ЛОГИКА: окошко открывается, если сегодня 6 декабря или позже, 
-        // И если номер окошка меньше или равен текущему дню.
-        // (Например, 6 декабря открыты 1, 2, 3, 4, 5, 6. Завтра 7-го добавится 7-е).
+        // ЛОГИКА ОТКРЫТИЯ: 
+        // Окошко открыто, если мы в декабре, и если номер окошка меньше или равен текущему дню.
+        // 6 декабря: открыты 1, 2, 3, 4, 5, 6.
         let isLocked = true;
-        if (currentMonth === 12 && currentDay >= 6) {
-          if (i <= currentDay) {
+        if (currentMonth === 12) {
+          if (currentDay >= i) {
             isLocked = false;
           }
         }
@@ -313,11 +303,6 @@
         calendar.appendChild(door);
       }
     }
-
-    document.getElementById('resetBtn').addEventListener('click', () => {
-      localStorage.clear();
-      location.reload();
-    });
   </script>
 </body>
 </html>
